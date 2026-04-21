@@ -1,0 +1,169 @@
+{
+  "entities": {
+    "food_listings": {
+      "title": "Food Listing",
+      "description": "A surplus food listing from a donor.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Auto-filled document ID" },
+        "restaurantName": { "type": "string", "maxLength": 100 },
+        "quantity": { "type": "number", "minimum": 1 },
+        "foodType": { "type": "string", "enum": ["veg", "non-veg"] },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+            "lng": { "type": "number", "minimum": -180, "maximum": 180 }
+          },
+          "required": ["lat", "lng"]
+        },
+        "timestamp": { "type": "string", "format": "date-time", "description": "ISO 8601 string" },
+        "status": { "type": "string", "enum": ["pending", "picked", "delivered", "under_review"] },
+        "assignedVolunteer": { "type": "string", "description": "UID of assigned volunteer" },
+        "donorUid": { "type": "string", "description": "UID of donor" },
+        "imageUrl": { "type": "string", "format": "uri" },
+        "flag": { "type": "string", "enum": ["location_mismatch"] },
+        "estimatedArrival": { "type": "string", "format": "date-time", "description": "ISO 8601 string" },
+        "cancellationReason": { "type": "string", "maxLength": 500 },
+        "feedback": {
+          "type": "object",
+          "properties": {
+            "mealsServed": { "type": "number", "minimum": 0 },
+            "leftover": { "type": "number", "minimum": 0 },
+            "comment": { "type": "string", "maxLength": 500 }
+          }
+        }
+      },
+      "required": ["restaurantName", "quantity", "foodType", "location", "timestamp", "status", "donorUid"]
+    },
+    "users": {
+        "title": "User",
+        "description": "A user of the system with trust scoring and verification.",
+        "type": "object",
+        "properties": {
+            "uid": { "type": "string" },
+            "email": { "type": "string", "format": "email" },
+            "phone": { "type": "string" },
+            "role": { "type": "string", "enum": ["donor", "volunteer", "ngo"] },
+            "name": { "type": "string", "maxLength": 100 },
+            "photoURL": { "type": "string", "format": "uri" },
+            "address": { "type": "string", "maxLength": 200 },
+            "shopName": { "type": "string", "maxLength": 100 },
+            "aadharNo": { "type": "string", "pattern": "^[0-9]{12}$" },
+            "fcmToken": { "type": "string" },
+            "trustLevel": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "BLOCKED"] },
+            "trustScore": { "type": "number" },
+            "isVerified": { "type": "boolean" },
+            "totalUploads": { "type": "number", "minimum": 0 },
+            "successfulDeliveries": { "type": "number", "minimum": 0 },
+            "cancellations": { "type": "number", "minimum": 0 },
+            "reports": { "type": "number", "minimum": 0 },
+            "rating": { "type": "number", "minimum": 0, "maximum": 5 },
+            "registeredLocation": {
+                "type": "object",
+                "properties": {
+                    "lat": { "type": "number" },
+                    "lng": { "type": "number" }
+                }
+            },
+            "vehicleType": { "type": "string", "enum": ["bike", "car"] },
+            "capacity": { "type": "number", "minimum": 0 },
+            "reliability": { "type": "number", "minimum": 0, "maximum": 1 },
+            "currentDemand": { "type": "number", "minimum": 0 },
+            "foodPreference": { "type": "string" },
+            "ngoCapacity": { "type": "number", "minimum": 0 },
+            "verificationStatus": { "type": "string", "enum": ["none", "pending", "approved", "rejected"] },
+            "rejectionReason": { "type": "string", "maxLength": 500 },
+            "drivingLicenseUrl": { "type": "string", "format": "uri" },
+            "vehicleNumber": { "type": "string", "maxLength": 20 },
+            "acceptedTasks": { "type": "number", "minimum": 0 },
+            "available": { "type": "boolean" }
+        },
+        "required": ["uid", "email", "role", "name", "trustLevel", "trustScore", "isVerified", "verificationStatus"]
+    },
+    "scheduled_donations": {
+      "title": "Scheduled Donation",
+      "description": "A recurring surplus food estimate.",
+      "type": "object",
+      "properties": {
+        "donorId": { "type": "string" },
+        "expectedQuantity": { "type": "number", "minimum": 1 },
+        "timeSlot": { "type": "string", "maxLength": 50 },
+        "foodType": { "type": "string", "enum": ["veg", "non-veg"] },
+        "days": { "type": "array", "items": { "type": "string" }, "maxItems": 7 }
+      },
+      "required": ["donorId", "expectedQuantity", "timeSlot", "foodType", "days"]
+    },
+    "verified_donors": {
+        "title": "Verified Donor",
+        "description": "Pre-verified restaurant registry.",
+        "type": "object",
+        "properties": {
+            "restaurantName": { "type": "string" },
+            "phone": { "type": "string" },
+            "registeredLocation": {
+                "type": "object",
+                "properties": {
+                    "lat": { "type": "number" },
+                    "lng": { "type": "number" }
+                }
+            },
+            "gstNumber": { "type": "string" },
+            "fssai": { "type": "string" },
+            "isPreApproved": { "type": "boolean" }
+        },
+        "required": ["restaurantName", "phone", "registeredLocation", "isPreApproved"]
+    },
+    "admins": {
+      "title": "Admin",
+      "description": "System administrators.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin"] }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "audit_logs": {
+      "title": "Audit Log",
+      "description": "Logs of admin actions.",
+      "type": "object",
+      "properties": {
+        "timestamp": { "type": "string", "format": "date-time" },
+        "adminUid": { "type": "string" },
+        "action": { "type": "string" },
+        "targetId": { "type": "string" },
+        "details": { "type": "string" }
+      },
+      "required": ["timestamp", "adminUid", "action", "targetId"]
+    }
+  },
+  "firestore": {
+    "/food_listings/{listingId}": {
+      "schema": "food_listings",
+      "description": "Surplus food listings."
+    },
+    "/users/{userId}": {
+        "schema": "users",
+        "description": "User profiles and trust scores."
+    },
+    "/scheduled_donations/{donationId}": {
+        "schema": "scheduled_donations",
+        "description": "Recurring donation schedules."
+    },
+    "/verified_donors/{donorId}": {
+        "schema": "verified_donors",
+        "description": "Registry of pre-verified restaurants."
+    },
+    "/admins/{adminId}": {
+      "schema": "admins",
+      "description": "Project administrators."
+    },
+    "/audit_logs/{logId}": {
+      "schema": "audit_logs",
+      "description": "Admin action history."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "hack1",
+  "description": "Connecting restaurants with surplus food to volunteers and NGOs to eliminate food waste through real-time mapping and trust-based logistics.",
+  "requestFramePermissions": [
+    "geolocation",
+    "camera"
+  ]
+}
