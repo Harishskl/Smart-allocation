@@ -22,8 +22,8 @@ export default function Layout({ children, user, onSignOut, onProfileClick, onDe
       <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-1 sm:gap-2">
-            <Heart className="w-6 h-6 sm:w-8 sm:h-8 text-red-500 fill-red-500" />
-            <span className="text-lg sm:text-xl font-bold text-gray-900 tracking-tight shrink-0">SmartFood</span>
+            <img src="/logo.webp" alt="FoodforAll Logo" className="w-6 h-6 sm:w-8 sm:h-8 object-contain" />
+            <span className="text-lg sm:text-xl font-bold text-gray-900 tracking-tight shrink-0">FoodforAll</span>
           </div>
 
           {user && (
@@ -36,7 +36,7 @@ export default function Layout({ children, user, onSignOut, onProfileClick, onDe
                   {user.photoURL ? (
                     <img src={user.photoURL} alt="Profile" className="w-full h-full object-cover" />
                   ) : (
-                    <UserIcon className="w-4 h-4 sm:w-5 h-5 text-gray-400 group-hover:text-blue-500" />
+                    <UserIcon className="w-4 h-4 sm:w-5 sm:h-5 text-gray-400 group-hover:text-blue-500" />
                   )}
                 </div>
                 <div className="hidden lg:flex flex-col items-start leading-tight">
@@ -90,7 +90,7 @@ export default function Layout({ children, user, onSignOut, onProfileClick, onDe
                 className="p-1 sm:p-2 text-gray-500 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors shrink-0"
                 title="Sign Out"
               >
-                <LogOut className="w-4 h-4 sm:w-5 h-5" />
+                <LogOut className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
             </div>
           )}

@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "gen-lang-client-0237318531"
+  },
+  "targets": {
+    "gen-lang-client-0237318531": {
+      "hosting": {
+        "mysite": [
+          "foodforall-s"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

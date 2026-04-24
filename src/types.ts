@@ -17,6 +17,7 @@ export interface UserProfile {
   trustLevel: TrustLevel;
   trustScore: number;
   isVerified: boolean;
+  isApproved?: boolean; // Admin sets this true → Donor/Volunteer can post/pickup food
   totalUploads: number;
   successfulDeliveries: number;
   cancellations: number;

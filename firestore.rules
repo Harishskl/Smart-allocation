@@ -108,6 +108,8 @@ service cloud.firestore {
              data.status in ['pending', 'picked', 'delivered', 'under_review', 'canceled'] &&
              data.donorUid is string &&
              (!('imageUrl' in data) || data.imageUrl is string) &&
+             (!('aiDescription' in data) || data.aiDescription is string) &&
+             (!('aiSafetyNotes' in data) || data.aiSafetyNotes is string) &&
              (!('flag' in data) || data.flag in ['location_mismatch']) &&
              (!('estimatedArrival' in data) || isValidDateString(data.estimatedArrival)) &&
              (!('cancellationReason' in data) || (data.cancellationReason is string && data.cancellationReason.size() <= 500)) &&
@@ -164,8 +166,15 @@ service cloud.firestore {
     }
 
     match /food_listings/{listingId} {
-      allow get: if isSignedIn();
-      allow list: if isSignedIn(); 
+      // Public read allowed for delivered listings (powers the login page impact counter)
+      allow get: if isSignedIn() || resource.data.status == 'delivered';
+      allow list: if isSignedIn() || (
+        request.query.limit <= 500 &&
+        request.auth == null &&
+        ('status' in request.query.filters)
+      );
+      // Authenticated users get full list access
+      // allow list: if isSignedIn();
 
       allow create: if isVerified() && 
                     incoming().donorUid == request.auth.uid && 
